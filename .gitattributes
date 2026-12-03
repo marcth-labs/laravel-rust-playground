@@ -1,0 +1,11 @@
+* text=auto eol=lf
+
+*.rs diff=rust
+*.toml diff=toml
+*.blade.php diff=html
+*.css diff=css
+*.html diff=html
+*.md diff=markdown
+
+/.github export-ignore
+CHANGELOG.md export-ignore
