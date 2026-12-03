@@ -1,6 +1,6 @@
 # Laravel Rust Playground
 
-A Docker-isolated sandbox for learning **Rust** and **[Laravel Rust](https://laravel.com)**, modeled after the developer workflow and CI gates in [`marcth-labs/proving-ground`](https://github.com).
+A Docker-isolated sandbox for learning **Rust** and **[Laravel Rust](https://laravel.com)**, modeled after the developer workflow and CI gates in [`https://github.com/marcth-labs/proving-ground`](https://github.com).
 
 No Rust, Node.js, PostgreSQL, Redis, or Laravel CLI installation is required on your host machine—only Docker.
 
@@ -21,11 +21,37 @@ No Rust, Node.js, PostgreSQL, Redis, or Laravel CLI installation is required on 
 ## Quick Start
 
 ```bash
-git clone https://github.com
+git clone https://github.com/marcth-labs/laravel-rust-playground.git
 cd laravel-rust-playground
-cp .env.example .env
 make up
 make shell
+```
+
+## Projects
+
+### `apps/hello-laravel-rust`
+A full-stack Laravel Rust web application. Ports `8000` (app) and `5173` (Vite) are forwarded to your host by `docker-compose.yml`.
+
+Inside `make shell`:
+```bash
+cd apps/hello-laravel-rust
+cp .env.example .env
+npm install
+npm run dev -- --host 0.0.0.0   # Or `npm run build` for static assets
+cargo run                        # Ensure the server binds to 0.0.0.0:8000
+```
+
+> **Browser Setup (WebGL / Canvas on Linux):** The welcome screen renders an interactive WebGL particle canvas. If it appears blank on Linux (Ubuntu/Debian):
+> * **Firefox:** Open `about:config` and set `webgl.force-enabled` to `true`.
+> * **Chrome / Chromium:** Open `chrome://flags` and enable **Override software rendering list** (`#ignore-gpu-blocklist`).
+
+### `crates/rust-basics`
+A standalone Cargo binary crate for experimenting with core Rust syntax and concepts.
+
+Inside `make shell`:
+```bash
+cd crates/rust-basics
+cargo run
 ```
 
 ## Common Commands (`make help`)
@@ -52,10 +78,13 @@ make ci        # Build and run the Docker CI target locally
 - **Database & Cache**: PostgreSQL `17-alpine` · Redis `7-alpine`
 
 ## Repository Layout
-
 ```text
 .
 ├── .github/workflows/ci.yml   # Automated formatting, Clippy, and test gates
+├── apps/
+│   └── hello-laravel-rust/    # Full-stack Laravel Rust web application
+├── crates/
+│   └── rust-basics/           # Standalone Rust learning crate
 ├── Dockerfile                 # Multi-stage build (base, ci, dev, builder, prod)
 ├── docker-compose.yml         # Playground, PostgreSQL 17, and Redis 7 stack
 ├── Makefile                   # Host task runner for Docker and Rust quality gates
