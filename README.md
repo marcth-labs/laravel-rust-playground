@@ -9,6 +9,15 @@ No Rust, Node.js, PostgreSQL, Redis, or Laravel CLI installation is required on 
 - **Docker Engine** & **Docker Compose** (`docker compose`)
 - **GNU Make** (`make`)
 
+## Platform Support
+
+| Platform | Support | Notes |
+| :--- | :--- | :--- |
+| **Linux (Ubuntu / Debian)** | Native (Recommended) | Works out of the box with Docker Engine, Docker Compose, and GNU Make. Host UID/GID `1000` maps cleanly to the container `dev` user. |
+| **macOS (Apple Silicon & Intel)** | Supported | Works via Docker Desktop (or OrbStack / Colima). `make` and `bash` are included out of the box. |
+| **Windows (WSL2 + Docker Desktop)** | Supported | Run inside a **WSL2 Ubuntu** shell and clone the repo onto the Linux filesystem (`~/...`) rather than `/mnt/c/...` for fast `cargo` compile times. |
+| **Native Windows (PowerShell / CMD)** | Limited | Docker Compose runs, but GNU `make` is not installed by default and bind-mounting `C:\...` significantly slows down Rust compilation. |
+
 ## Quick Start
 
 ```bash
@@ -50,6 +59,7 @@ make ci        # Build and run the Docker CI target locally
 ├── Dockerfile                 # Multi-stage build (base, ci, dev, builder, prod)
 ├── docker-compose.yml         # Playground, PostgreSQL 17, and Redis 7 stack
 ├── Makefile                   # Host task runner for Docker and Rust quality gates
+├── .gitattributes             # Enforces LF line endings and language diff drivers
 └── .env.example               # Environment variable template
 ```
 
