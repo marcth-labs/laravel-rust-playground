@@ -29,23 +29,24 @@ make shell
 
 ## Projects
 
-### `apps/hello-laravel-rust`
-A full-stack Laravel Rust web application. Ports `8000` (app) and `5173` (Vite) are forwarded to your host by `docker-compose.yml`.
+### [`apps/hello-laravel-rust`](apps/hello-laravel-rust/README.md)
+A full-stack Laravel Rust web application (see the [app README](apps/hello-laravel-rust/README.md) for project-specific details). Ports `8000` (app) and `5173` (Vite) are forwarded to your host by `docker-compose.yml`.
 
 Inside `make shell`:
+
 ```bash
 cd apps/hello-laravel-rust
 cp .env.example .env
+rm -rf public/hot public/build   # Clear any stale Vite HMR or static build artifacts
 npm install
-npm run dev -- --host 0.0.0.0   # Or `npm run build` for static assets
-cargo run                        # Ensure the server binds to 0.0.0.0:8000
+npm run dev -- --host 0.0.0.0   # Starts server (0.0.0.0:8000), queue worker, and Vite (0.0.0.0:5173)
 ```
 
 Once the server is running, open **[http://localhost:8000](http://localhost:8000)** in your browser.
 
-> **Browser Setup (WebGL / Canvas on Linux):** The welcome screen renders an interactive WebGL particle canvas. If it appears blank on Linux (Ubuntu/Debian):
-> * **Firefox:** Open `about:config` and set `webgl.force-enabled` to `true`.
-> * **Chrome / Chromium:** Open `chrome://flags` and enable **Override software rendering list** (`#ignore-gpu-blocklist`).
+> **Browser Setup (WebGPU Canvas on Linux):** The welcome screen renders an interactive WebGPU particle terrain (`resources/js/welcome/terrain.ts`). If it falls back to a static sky image on Linux (Ubuntu/Debian):
+> * **Chrome / Chromium:** Open `chrome://flags` and enable **Override software rendering list** (`#ignore-gpu-blocklist`), **Vulkan** (`#enable-vulkan`), and **Unsafe WebGPU Support** (`#enable-unsafe-webgpu`), then relaunch.
+> * **Firefox:** Open `about:config` and set `dom.webgpu.enabled` to `true`.
 
 ### Learning Progress (*The Rust Programming Language*)
 
