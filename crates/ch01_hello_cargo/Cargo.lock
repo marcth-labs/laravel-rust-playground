@@ -3,5 +3,5 @@
 version = 4
 
 [[package]]
-name = "rust-basics"
+name = "ch01_hello_cargo"
 version = "0.1.0"
