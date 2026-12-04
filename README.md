@@ -1,6 +1,6 @@
 # Laravel Rust Playground
 
-A Docker-isolated sandbox for learning **Rust** and **[Laravel Rust](https://laravel.com)**, modeled after the developer workflow and CI gates in [`https://github.com/marcth-labs/proving-ground`](https://github.com).
+A Docker-isolated sandbox for learning **Rust** and **[Laravel Rust](https://laravel.com)**, modeled after the developer workflow and CI gates in [`marcth-labs/proving-ground`](https://github.com/marcth-labs/proving-ground).
 
 No Rust, Node.js, PostgreSQL, Redis, or Laravel CLI installation is required on your host machine—only Docker.
 
@@ -41,18 +41,34 @@ npm run dev -- --host 0.0.0.0   # Or `npm run build` for static assets
 cargo run                        # Ensure the server binds to 0.0.0.0:8000
 ```
 
+Once the server is running, open **[http://localhost:8000](http://localhost:8000)** in your browser.
+
 > **Browser Setup (WebGL / Canvas on Linux):** The welcome screen renders an interactive WebGL particle canvas. If it appears blank on Linux (Ubuntu/Debian):
 > * **Firefox:** Open `about:config` and set `webgl.force-enabled` to `true`.
 > * **Chrome / Chromium:** Open `chrome://flags` and enable **Override software rendering list** (`#ignore-gpu-blocklist`).
 
-### `crates/rust-basics`
-A standalone Cargo binary crate for experimenting with core Rust syntax and concepts.
+### Learning Progress (*The Rust Programming Language*)
 
-Inside `make shell`:
-```bash
-cd crates/rust-basics
-cargo run
-```
+Following the [Brown University interactive edition](https://rust-book.cs.brown.edu/) of *The Rust Programming Language* (an experimental fork with interactive quizzes and Aquascope ownership visualizations). Each chapter is implemented as a standalone crate under `crates/` and tracked via a GitHub issue:
+
+| Chapter | Crate | Issue | Status |
+| :--- | :--- | :--- | :--- |
+| **1. Getting Started** | [`crates/ch01_hello_cargo`](crates/ch01_hello_cargo) | [#9](https://github.com/marcth-labs/laravel-rust-playground/issues/9) | Completed |
+| **2. Programming a Guessing Game** | [`crates/ch02_guessing_game`](crates/ch02_guessing_game) | [#11](https://github.com/marcth-labs/laravel-rust-playground/issues/11) | Completed |
+| **3. Common Programming Concepts** | `crates/ch03_common_programming_concepts` | [#13](https://github.com/marcth-labs/laravel-rust-playground/issues/13) | In Progress |
+| **4. Understanding Ownership** | `crates/ch04_understanding_ownership` | N/A | Todo |
+| **5. Using Structs to Structure Related Data** | `crates/ch05_structs` | N/A | Todo |
+| **6. Enums and Pattern Matching** | `crates/ch06_enums_pattern_matching` | N/A | Todo |
+| **7. Managing Growing Projects with Packages, Crates, and Modules** | `crates/ch07_packages_crates_modules` | N/A | Todo |
+| **8. Common Collections** | `crates/ch08_common_collections` | N/A | Todo |
+| **9. Error Handling** | `crates/ch09_error_handling` | N/A | Todo |
+| **10. Generic Types, Traits, and Lifetimes** | `crates/ch10_generics_traits_lifetimes` | N/A | Todo |
+| **11. Writing Automated Tests** | `crates/ch11_automated_tests` | N/A | Todo |
+| **12. An I/O Project: Building a Command Line Program** | `crates/ch12_minigrep` | N/A | Todo |
+| **13. Functional Language Features: Iterators and Closures** | `crates/ch13_iterators_closures` | N/A | Todo |
+| **14. More About Cargo and Crates.io** | `crates/ch14_cargo_crates_io` | N/A | Todo |
+
+> **Planned Refactor (Chapter 14):** Upon completing Chapter 14 (*Cargo Workspaces*), the standalone chapter crates under `crates/` will be refactored into a unified **Cargo Workspace** so they share a single `Cargo.lock` and `target/` build cache.
 
 ## Common Commands (`make help`)
 
@@ -78,13 +94,15 @@ make ci        # Build and run the Docker CI target locally
 - **Database & Cache**: PostgreSQL `17-alpine` · Redis `7-alpine`
 
 ## Repository Layout
+
 ```text
 .
 ├── .github/workflows/ci.yml   # Automated formatting, Clippy, and test gates
 ├── apps/
 │   └── hello-laravel-rust/    # Full-stack Laravel Rust web application
 ├── crates/
-│   └── rust-basics/           # Standalone Rust learning crate
+│   ├── ch01_hello_cargo/      # Chapter 1: Getting Started
+│   └── ch02_guessing_game/    # Chapter 2: Programming a Guessing Game
 ├── Dockerfile                 # Multi-stage build (base, ci, dev, builder, prod)
 ├── docker-compose.yml         # Playground, PostgreSQL 17, and Redis 7 stack
 ├── Makefile                   # Host task runner for Docker and Rust quality gates
